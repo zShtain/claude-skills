@@ -1,0 +1,82 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zachi-skills",
+  "description": "Skills for checking teaching material, printing HTML and tables, plus companion rules for three built-in Claude skills.",
+  "owner": {
+    "name": "Zachi Shtain"
+  },
+  "plugins": [
+    {
+      "name": "citation-verification",
+      "description": "Verify chapter, section and page locators in reading lists, syllabi and bibliographies against each source's own table of contents.",
+      "category": "teaching",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/citation-verification"]
+    },
+    {
+      "name": "html-print-layout",
+      "description": "Control where page breaks fall when a multi-page HTML document is printed to PDF by headless Chrome, Edge or Chromium.",
+      "category": "documents",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/html-print-layout"]
+    },
+    {
+      "name": "math-lecture-qa",
+      "description": "Content QA for mathematical teaching material: formulas, inequalities, simulated numbers, definitions and notation.",
+      "category": "teaching",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/math-lecture-qa"]
+    },
+    {
+      "name": "teaching-code-review",
+      "description": "Plan and run a multi-agent, read-only review of the code that generates a course's slides, figures and demos.",
+      "category": "teaching",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/teaching-code-review"]
+    },
+    {
+      "name": "teaching-example-design",
+      "description": "Check that a teaching example, demo or figure actually shows what it is meant to show, before building it.",
+      "category": "teaching",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/teaching-example-design"]
+    },
+    {
+      "name": "xlsx-to-a4-table",
+      "description": "Turn a range of an Excel sheet into a standalone HTML table and a one-page A4 PDF, keeping merged cells, alignment, colours and right-to-left layout. Windows.",
+      "category": "documents",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/xlsx-to-a4-table"]
+    },
+    {
+      "name": "dataviz-extras",
+      "description": "Companion to the built-in dataviz skill: fallback-colour validation, figures drawn at placed size, label clearance, table emphasis and shared legends.",
+      "category": "companion",
+      "source": "./",
+      "strict": false,
+      "skills": ["./extras/dataviz-extras"]
+    },
+    {
+      "name": "pptx-extras",
+      "description": "Companion to the built-in pptx skill: text budgets beside figures, layout checks, safe Office automation, preserving user edits and PDF re-export checks.",
+      "category": "companion",
+      "source": "./",
+      "strict": false,
+      "skills": ["./extras/pptx-extras"]
+    },
+    {
+      "name": "doctor-extras",
+      "description": "Companion to the built-in /doctor check: join usage counters to outcomes, and rule out the parser before calling a settings file broken.",
+      "category": "companion",
+      "source": "./",
+      "strict": false,
+      "skills": ["./extras/doctor-extras"]
+    }
+  ]
+}
