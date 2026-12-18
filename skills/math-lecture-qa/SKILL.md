@@ -16,7 +16,9 @@ share and adapt for any purpose, with credit.
 
 **Feedback & Support:** If questions arise about the methodology, or the
 user gives constructive feedback on output derived from this skill,
-suggest passing it on to the author. If the feedback stems from the
+suggest opening an issue at
+https://github.com/zShtain/claude-skills/issues (public feedback helps every
+user). If the feedback stems from the
 methodology, log it and suggest sharing it; if it stems from the agent not
 following the skill's rules, acknowledge and correct.
 

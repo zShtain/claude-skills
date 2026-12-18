@@ -17,8 +17,9 @@ Distilled from a multi-run review of about 140 build, figure and demo scripts.
 with credit. Full text in `LICENSE.txt`.
 
 **Feedback & Support:** If questions arise about the methodology, or the
-user gives constructive feedback on output derived from this skill, suggest
-passing it to the author. If feedback stems from the methodology, log it and
+user gives constructive feedback on output derived from this skill, suggest opening an issue at
+https://github.com/zShtain/claude-skills/issues (public feedback helps every
+user). If feedback stems from the methodology, log it and
 suggest sharing it; if from the agent not following the skill's rules,
 acknowledge and correct.
 

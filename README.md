@@ -7,11 +7,25 @@ scripts.
 
 ## Install
 
-**Claude Code, as plugins.** Add this repository as a marketplace once, then install the skills you
-want one by one:
+**Claude Code, as plugins.** Each skill installs on its own. Run the line for each one you want
+(Claude Code 2.1.275 or later):
 
 ```
-/plugin marketplace add OWNER/claude-skills
+/plugin install citation-verification --marketplace zShtain/claude-skills
+/plugin install html-print-layout --marketplace zShtain/claude-skills
+/plugin install math-lecture-qa --marketplace zShtain/claude-skills
+/plugin install teaching-code-review --marketplace zShtain/claude-skills
+/plugin install teaching-example-design --marketplace zShtain/claude-skills
+/plugin install xlsx-to-a4-table --marketplace zShtain/claude-skills
+/plugin install dataviz-extras --marketplace zShtain/claude-skills
+/plugin install pptx-extras --marketplace zShtain/claude-skills
+/plugin install doctor-extras --marketplace zShtain/claude-skills
+```
+
+On older versions, add the marketplace first, then install by name:
+
+```
+/plugin marketplace add zShtain/claude-skills
 /plugin install math-lecture-qa@zachi-skills
 ```
 
