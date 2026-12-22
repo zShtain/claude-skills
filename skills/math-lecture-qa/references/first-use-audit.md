@@ -236,6 +236,14 @@ found it already on slide 10 (an overview list) and in a roadmap figure on
 slide 5. A second acronym was expanded on slide 15 but used on slides 1, 5
 and 10.
 
+**Overview slides and roadmap figures** often use a term before the section
+that introduces it. A report's proposed fix location names the first use
+including overview and roadmap slides, or says that it treats them as
+teasers. If the user already approved a location and the fresh search finds
+an earlier use, apply the approved fix and report the earlier use with its
+slide as a choice for the user; do not move or widen an approved fix
+unasked.
+
 **A suggested fix is offered wording.** Users often approve an audit's
 fixes wholesale, so each suggestion is a commitment. Before reporting a fix
 that adds or changes slide text, put it through the checks in SKILL.md's
@@ -264,6 +272,10 @@ picks through B2 (audit the host sentence before adding a definition) and
 B3 (rename everywhere students see the symbol).
 
 ## Cases for B2, B4 and B5
+
+**B4, why count uses.** Deferring a proof is a debt that grows with every
+slide that uses the result before it is proved. Within an argument, symbols
+that are all defined do not make the link between two slides visible.
 
 **B2, a definition narrower than its uses.** A redesigned definition of
 the condition number needed a matrix inverse, while the same deck later

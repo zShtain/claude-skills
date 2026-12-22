@@ -41,7 +41,8 @@ It covers content only. Use whatever deck-building or figure skill you already u
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | The rules, the situation-to-rule table, worked examples, and a pre-flight checklist |
+| `SKILL.md` | Every rule, stated once, and the situation-to-rule table |
+| `references/pre-flight.md` | The full pre-flight checklist, opened just before the material is reported as done |
 | `references/first-use-audit.md` | The B1 method in full (extra first-use kinds, the reverse pass, re-audits after reordering and fixes), the report format, how to choose a fix, and cases for B2, B4 and B5 |
 | `references/number-checks.md` | Part A detail: more A1 cases, an SE recipe per statistic (A2), source numbers, cross-display precision, final iterates, referents and claim traps (A3), ties and claims (A4), the A5 case |
 | `references/notation-changes.md` | B3 detail: choosing a new symbol, sorting hits by sense, counter words, index bases, and convention changes |

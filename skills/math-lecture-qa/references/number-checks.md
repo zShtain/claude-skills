@@ -3,6 +3,28 @@
 SKILL.md states each rule in a line or two. This file holds the recipes and
 the worked cases behind them. Read the section for the rule that fired.
 
+## Options you offer: a case
+
+An approved closing row, "Breakdown about 50%, efficiency far
+below 0.95", fit its line but held for only one of the slide's two cases
+(h = 15 breaks down at 3/17). A "two significant figures" option failed A2,
+and an offered letter T was already a test statistic. Each cost a second
+round of questions.
+
+## A1: why a generic instance
+
+Worked examples are chosen to be easy: identity or diagonal weights, square
+or orthogonal matrices, equal variances, round numbers, a single positive
+value for each free parameter. Many wrong general formulas are true in
+exactly those cases. A check on the example's own data, or on the live demo
+that uses the same data, then agrees with the wrong formula.
+
+*Example.* A derivation slide said rank(R) = tr(W R) for the residual
+projector R = I − A(AᵀWA)⁻¹AᵀW. With W = I, the deck's example, both sides
+equal n − u. On SKILL.md's instance, tr(W R) = 71.05 while rank(R) = 5; the
+correct statement is rank(R) = tr(R). An eigenvalue lemma in the same
+derivation was wrong in the same way, and the demo agreed with both.
+
 ## A1: more cases
 
 **A sign-dependent identity.** A row read E[w_j] = ρ_ij √λ_i, for the effect of a bias in
@@ -27,9 +49,19 @@ can land in another observation's residual and still be detected. The
 formulas on the slide were all labelled with their case; the reading was
 not.
 
+**A corrected claim that survived.** A claim corrected on one slide
+survived, reworded, 24 slides later. That is why the search uses the
+claim's subject words, not its old phrasing.
+
+**An objective without its condition.** A syllabus's objectives and outlines
+get copied into the material. One said Gauss–Newton "converges
+quadratically", which needs zero residuals at the solution; in general it
+is linear.
+
 **A plan check.** A builder-check subagent reading a lecture plan found three formulas valid only for
 diagonal weights, a lower bound written as an approximation, and an
 example labelled "two new points" that had three, before any slide existed.
+A subagent does this check well.
 
 **A formula from a source table.** An older lecture's table gave a weight w = exp(−v/(3σ)) for
 |v| > 3σ, with no absolute value on v. At v = −6σ that is e² ≈ 7.4, so the
@@ -44,6 +76,10 @@ random 9 × 4 fit with non-diagonal weights, the rate at α = 0.05 is about
 with correlation −1 give exactly 2α = 10%, above the bound's 9.75%. The
 slide's own example had a correlation of exactly −1, so a one-sided variant
 of the same slide would have broken its bound.
+
+**What a counterexample shows.** An inequality is only as true as its
+hypotheses, and slides often leave them out. A counterexample shows that
+the condition carries weight. Failing to find one shows nothing.
 
 **A recursion from a source, at the material's first index.** A book
 numbers the first iteration t = 1 and bias-corrects an exponential average
@@ -78,6 +114,27 @@ doubting the formula.
   the ridge MSE" failed at λ = 10⁻⁶·s², where the improvement was below
   the rounding of the MSE itself, and passed on 200 instances inside
   Hoerl and Kennard's sufficient interval (λ < σ²/max αᵢ²).
+
+## A2: seeds, digits and repeat counts
+
+**One p-value is a random draw.** When the claim is true, the p-value is
+uniform, so about 1 seed in 250 gives p ≤ 0.004. The rejection rate at the
+slide's own α is the better summary, because the slide's decision rule
+depends on it. *Example:* a 40,000-draw check gave KS p = 0.004 for a
+statistic that is exactly F-distributed; its rejection rate at α = 5% was
+5.03%. Three more seeds gave p = 0.18–0.97. Acting on the first p-value
+would have "corrected" a correct slide.
+
+**Digits past the error.** A Monte Carlo estimate's last digit is noise
+until its standard error says otherwise. *Example:* a family-wise
+false-alarm rate was reported as "24.6%" from one 2M-draw run. A 20M-draw
+reference gave 24.66% ± 0.01%, right on the 24.6/24.7 edge, and 1M-draw
+seeds ranged from 24.5% to 24.7%. The supported figure is "about 25%". A
+companion value, 0.661% ± 0.002%, supports "0.66%", but the 1M-draw demo
+printed 0.67% on one seed of five.
+
+**Repeat counts that disagree.** One slide quoted 200 repeats between two
+slides quoting 2000, from a separate run, with nothing saying so.
 
 ## A2: the error of a simulated number
 
@@ -114,6 +171,11 @@ optimistic"; it had compared the bound with an asymptotic formula. The
 iterated estimator's own simulated variance showed the bound 18–29% low.
 
 ## A3: displayed numbers
+
+**Step 2, float formatting is not a rounding rule.** `f"{-9.25:.1f}"` gives
+`-9.2` because it rounds half to even on an exact binary value, while a
+computed `-9.250000000000002` gives `-9.3`. numpy's `round` is half to even
+as well.
 
 **Step 5, a limit constant.** The median's variance relative to the mean is
 π/2 ≈ 1.57 only in the limit. At a slide's n = 12, 400k draws give 1.41, so
@@ -234,6 +296,11 @@ number.
 
 ## A4: ties, convergence and claims
 
+**Why planning numbers drift.** Numbers computed in planning scratchpads
+drift between implementations: different tolerances, different
+tie-breaking, different data. A tie-invariant quantity is usually the
+stronger claim anyway.
+
 **Ties in a count.** An approved outline said an iterative removal procedure "misses
 31 of 56" cases. The shipped script found 30: exact ties broke differently,
 and a relative-only tolerance missed an exactly-zero vector. The
@@ -276,6 +343,9 @@ from the values the slides quote. The fix: give the check its own
 and after the edit, where only the new line may differ.
 
 ## A5: recommended procedures on the hardest example
+
+Recommendations read as standard practice, so A1 never fires on them. That
+is why they have a rule of their own.
 
 *Example (as the session reported).* A slide recommended a robust scale
 for unknown σ₀: the MAD of the residuals, which in that course meant the
