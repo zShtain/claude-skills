@@ -95,6 +95,13 @@ Edge or Chromium. The scripts find the browser themselves. Set
 your renders with that tool. Rule 3's baseline check is what tells you
 whether your render path matches the one behind the shipped file.
 
+A browser launcher can return before its print job is done (Edge's hands
+the job to another process and exits at once). `render()` therefore waits
+for the PDF itself, until it exists and its size holds across two polls,
+before it deletes the profile and checks the file. A render script of your
+own needs the same wait: a check made when the process returns reports a
+failed render while the PDF is still being written.
+
 ## Workflow
 
 `<skill>` below is this skill's folder; keep scratch files out of the

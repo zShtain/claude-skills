@@ -89,6 +89,34 @@ of them.
   the glossary must state the parameter. *Example:* a table printed
   "final (79)" next to columns that had stopped changing at iteration 2; the
   tolerance (10⁻¹⁰) was stated nowhere.
+- **The slide's title concept, and constants introduced inside a bound.**
+  A title names a concept ("Sensitivity") that the slide must define,
+  here or earlier. A constant that first appears inside an inequality and
+  is then set equal to a formula is not defined by either: say what it is
+  the largest or smallest of, then derive the formula and the bound from
+  that. *Example:* a slide introduced a condition number inside a bound
+  and equated it with a ratio of singular values; neither it nor the
+  title's "sensitivity" was defined, and the audit passed it.
+- **Superlatives and selectors.** "The shortest solution", "the best
+  fit", "the remaining points" each hide a set and a measure. Both must be
+  on the page or earlier. *Example:* "for the shortest LS solution"
+  presupposed that several solutions exist and that "shortest" means
+  smallest norm; neither had been said, and each word is ordinary, so the
+  audit passed it.
+- **Novelty and scope claims.** "New today", "so far", "until now", "for
+  the first time" and "becomes" are claims about earlier lectures. Search
+  the earlier lectures' slides and demos for a counterexample and write
+  down what exactly is new. When a patch adds an exception to such a
+  claim, re-read the claim itself. *Example:* a recap said "so far: the
+  linear model, no iterations", but earlier lectures had solved nonlinear
+  networks by iterating; the claim came from the plan's context paragraph.
+- **Pointers to other documents.** A reference to another week's deck,
+  the syllabus or a predecessor course costs the reader attention. Keep it
+  only where the page uses something its own document neither states nor
+  derives. Name reused data descriptively instead of by provenance, keep
+  provenance in the glossary, and give a closing slide one look-ahead.
+  *Example:* seven decks had accumulated about 170 such pointers on about
+  120 slides, some drawn inside figures; under this test 16 stayed.
 - **A paraphrase that replaced a term.** When a gap is fixed by rewording
   instead of defining, audit the new wording as a new term. The dependency
   survives under a name the search no longer finds. *Example:* "from each
@@ -127,6 +155,38 @@ check whenever the order changes, at planning time, before any build:
   propose moving only Y's X-free slides, and place Y's X-dependent slides
   inside or after X, next to the slide they extend. *Example:* 3 of Y's 6
   slides used X's main result; the user chose the split over the swap.
+- **Removing slides, moving them to another lecture, or shortening a
+  row:** for each removed part, list every term, symbol, abbreviation and
+  relation it defined, then search everything that stays (figure text and
+  legends included) for each, and fix every orphaned use. *Examples:* a
+  deck cut by 14 slides left a kept slide quoting bias, SD and RMS error
+  whose relation RMS² = bias² + SD² lived only on a removed slide, a
+  figure legend's "RMSE" spelled out only there, and two dataset names
+  defined only on a removed overview. A reworded row that replaced "has
+  standard deviation …" with "SD" removed the only place the abbreviation
+  was spelled out.
+
+### A page that needs several borrowed definitions
+
+Two or more missing definitions on one page, all from a later section,
+suggest the page is in the wrong place. Before patching, compare each of
+its rows with the rest of the material and report which rows are unique;
+offer to move those and drop the page. *Example:* a slide got two
+sub-bullet definitions, one at a time; a row-by-row comparison later
+showed all but one of its statements already on other slides. It was
+removed, and its one unique result moved to the later section.
+
+### Explanations brought onto a slide
+
+A chat answer may use any theory; a slide may use only what its lecture
+covers. Before copying an explanation onto a slide, and after moving a
+topic to a later lecture, search the material for the moved topic's terms
+and check the addition against the list of deferred topics. Explain with
+quantities the lecture already defines, and leave one pointer. *Example:*
+a day after a topic's error theory moved to a later lecture, a chat
+explanation using it was put on a slide with a table column about it,
+while a neighbouring slide still showed the same split from before the
+move.
 
 ### After fixes
 
@@ -204,6 +264,30 @@ picks through B2 (audit the host sentence before adding a definition) and
 B3 (rename everywhere students see the symbol).
 
 ## Cases for B2, B4 and B5
+
+**B2, a definition narrower than its uses.** A redesigned definition of
+the condition number needed a matrix inverse, while the same deck later
+applied it to rectangular and rank-deficient matrices. The fix defined it
+by the largest and smallest stretch of a unit vector, with the inverse
+formula as a consequence for the square, invertible case.
+
+**B4, a picture far from its statement.** A figure of "largest over
+smallest stretch" came four slides after that definition, after two
+examples and a decomposition slide, labelled with the decomposition's
+symbols. The user read it as eigenvectors. Every symbol was defined, so
+the audit passed it; the fix moved it next to the definition, in its
+words, with one line on why stretches are not eigenvalues.
+
+**B4, a consequence shown before its premise.** One slide ended with "the
+parameters are near 0"; the next stated an objective with a new penalty
+term and constant; the derivation came a slide later, worded as a
+property of the method. Swapping the two slides made the penalty the
+result of the premise.
+
+**B5, two steps in one row.** "Top row down for R x, then bottom row up
+for x" saved a row but had no verb and did not say that the product R x is
+the first solve's unknown. The slide had 0.8 in free. One row per solve,
+each naming its unknown, fixed it.
 
 **B2, a definition patched into a wrong sentence.** Asked to define "restriction" in "H₀ is H₁ with q
 restrictions", the agent wrote a careful definition. The previous lecture

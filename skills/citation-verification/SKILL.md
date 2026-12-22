@@ -83,6 +83,11 @@ real contents:
    browser access to reach them.
 4. **Nothing checkable.** Use the fallback in step 5.
 
+A fetch tool that reports a PDF as unreadable may still have saved the
+raw file locally: look for the saved path and parse it there (with
+`scripts/pdf_contents.py` or a PDF library) before stepping down the
+ladder.
+
 A lower rung has to clear the same bar as the first: it must show this
 edition's own numbering. An image of the Contents pages does; a retailer's
 blurb or a third-party "chapter topics" list doesn't, and a preview of a
@@ -127,6 +132,12 @@ Confirm two things against the evidence:
 When one locator of a source is wrong, assume a systematic cause until you
 have ruled it out: re-check every locator of that source, and of other
 sources sharing its conventions (same author, same series).
+
+**Once a source is open, check every locator that cites it**, across the
+whole list, not only the entry that prompted the check (this week's
+reading, one slide). Opening the source is the expensive part. *Example:*
+a contents page opened to check one week's reading showed that the next
+week's entry cited a chapter the book does not have.
 
 **Check what the citation is used to support.** A correct work and
 locator can still be attached to claims the source does not make. Where
@@ -200,7 +211,9 @@ drafting slip; a separate pass catches it.
 - [ ] Each source had its numbering scheme settled: front matter, depth,
       pages (labels checked against a printed number; trailing blank pages
       settled once per list from a verified range), edition.
-- [ ] Every source with one wrong locator had all its locators re-checked.
+- [ ] Every source with one wrong locator had all its locators re-checked,
+      and every source opened for one entry had all its entries in the
+      list checked while it was open.
 - [ ] Every correction was checked against the contents, not derived.
 - [ ] Every citation under a passage or procedure was checked against what
       the source actually says; mixed passages are attributed per part;

@@ -45,6 +45,20 @@ with correlation −1 give exactly 2α = 10%, above the bound's 9.75%. The
 slide's own example had a correlation of exactly −1, so a one-sided variant
 of the same slide would have broken its bound.
 
+**A recursion from a source, at the material's first index.** A book
+numbers the first iteration t = 1 and bias-corrects an exponential average
+by dividing by 1 − bᵗ. Material that starts at x₀ has its first average at
+k = 0, where the same formula with k divides by 1 − b⁰ = 0; the right
+power is k + 1. The shipped code was right only because its loop counted
+from 1, and the slip surfaced when the formula was about to be offered as
+slide wording. Write out the first three iterations in the material's own
+numbering and compare them with the code's.
+
+**An update that is right once.** As the session reported, an update
+formula in an older deck agreed with the correct one after a single
+iteration and never converged afterwards; only iterating it showed this.
+Check an iterative formula over at least three iterations.
+
 **A check's own step size.** A numerical check has an error budget: a
 step too large hides behind higher-order terms, a step too small behind
 rounding. When a correct formula fails its check, test the check before
@@ -193,6 +207,24 @@ that every "numbers reproduce" check passed:
 - **A title naming one estimator over a slide that reports another**, such
   as "MLE of σ²" above a value of s².
 
+**A chained bound (step 4).** "|γ| ≤ u_f = 2⁻⁵³ ≈ 1.1·10⁻¹⁶" is a valid
+chain, but a reader took the equality and the approximation as statements
+about |γ| and thought the row wrong; the slide also never said what fl or
+γ is. The fix split it into "with |γ| ≤ u_f", a row naming fl and γ, and
+"u_f = 2⁻⁵³ ≈ 1.1·10⁻¹⁶: the unit roundoff".
+
+**One yardstick (step 12).** As the session reported, a table headed
+"iterations until within 1 mm" showed one method's count from its own
+stopping rule (4) and the others' from the 1 mm criterion; by the common
+criterion the first was 3. The ranking survived; the header did not.
+
+**A sentence that reads a vector (step 13).** A weakest singular vector
+(−0.04, 0.37, 0.78, 0.50) was correct, but the sentence under it paired
+components 3 and 4 and called component 2 a follower. The gap 0.78 − 0.50
+= 0.28 is larger than 0.50 − 0.37 = 0.13, and, as reported, the quoted
+correlation (0.88) was the smallest of the three pairs (the others were
+0.97 and 0.95). QA had checked every number and no interpretation.
+
 **A number added by a fix.** Search the whole material for other counts of
 a similar-sounding quantity. Different values need a reason shown where
 both are visible, or the fix should drop the number. *Example:* a fix cited
@@ -227,6 +259,22 @@ A chat report extended it to "both methods succeed wherever the blunder can
 be pinned to one leg". The shipped run showed the second method 6.7 and
 7.3 mm off on two identifiable positions, more than twice its σ.
 
+**Explanations generalised from one run.** *As the session reported:* a
+glossary said that Newton's method ends at one particular saddle from 104
+starts; only one of those runs had been traced, and the full run gave six
+different saddles. A slide said a method "drifts away", while the check
+script stopped that run at 8000 iterations, 250 m off; the full 100 000
+gave 7.2 km. The slide was right, but nothing showed it. Each such
+sentence gets an assert over all the cases it names, at the horizon it
+claims.
+
+**A check inserted into a long script.** A new check placed in the middle
+of a verification script drew from its module-level generator, so every
+later section would have drawn different numbers and could have drifted
+from the values the slides quote. The fix: give the check its own
+`np.random.default_rng(seed)`, and diff the script's whole output before
+and after the edit, where only the new line may differ.
+
 ## A5: recommended procedures on the hardest example
 
 *Example (as the session reported).* A slide recommended a robust scale
@@ -237,6 +285,13 @@ outliers), the MAD of the LS residuals was 2.09 against σ₀ = 1, worse than
 the σ̂ = 1.47 it warned against: leverage drags the whole line, so every
 residual moves. The MAD of a robust fit's residuals gave 0.82 on all 21
 seeds. The slide changed to recommend the robust fit's residuals.
+
+*Example (a threshold, as the session reported).* A drafted rule of thumb,
+"read a computed condition number of 10¹⁶ or more as singular", was
+contradicted by the deck's own example, whose value of 1.8·10¹⁷ is correct
+and finite (confirmed in 100-digit arithmetic). Running the rule on every
+matrix in the deck caught it before it was offered. A threshold says when
+to stop trusting the computed value, not what the true value is.
 
 What counts as a recommended procedure: an estimator, a threshold, a scale,
 a stopping rule, a diagnostic, a rule of thumb. Run each on a generic

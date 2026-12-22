@@ -69,11 +69,16 @@ abstract caveat ("the band isn't really parallel") invites a shrug.
 | a sweep shows where a method breaks | every sweep point at or next to the method's breakdown point, across seeds: there one seed decides a coin flip |
 | a schematic drawn from one seed ("a cloud around the truth") | the drawn sample's statistic against the marked truth, in SEs |
 | a plotted count or rate from N runs | its Monte Carlo SE, shown or stated |
+| a large bound, risk score or diagnostic ("a huge condition number") | the actual damage on the same data (the real error, against high-precision arithmetic), shown or stated beside the diagnostic: a worst-case number shown alone is read as the outcome |
+| a scatter or ellipse projects a multi-dimensional cloud | the spread along each candidate pair of axes (half-axes, correlation); pick the projection that shows the effect, and label what is projected out |
+| "X helps if Y" | the matched case without Y (same count, same baseline), which must do worse; state every case relative to one baseline so a contradiction shows in the text |
 | method A fails where B succeeds, or a method succeeds on a planted error | Step 2 |
 | two or more demos in one section | each demo's headline number next to its true value (see below) |
 
 Compute with a script, not by eye or from memory, and keep the script: it
-re-checks the example once it is built. Approval of a design in planning
+re-checks the example once it is built. When a claim an example
+illustrates is corrected, re-check the neighbouring figures and examples
+that illustrate it: they were built for the old claim. Approval of a design in planning
 does not exempt it: compute the feature its sentence names (a tail, a gap,
 a crossing) as a fraction of the panel at its placed size.
 
@@ -130,6 +135,17 @@ slide or in the notes which case was chosen and why.
 are claims to check, like citations: run the same checks before reusing
 them.
 
+**Read what the learners have already seen before designing.** List every
+earlier lesson the learners will really have seen and what each already
+says or shows about the topic: the current course's earlier lessons, the
+user's own hand-made material (read-only: "do not edit" does not mean "do
+not read"), sibling courses that teach the same topic and prerequisite
+courses that hold worked examples the learners know. Record which folders
+were searched; absence in one folder is not absence. *Example:* a search
+of one course's folder found nothing on a method, while a sibling
+course's lecture and the user's own first lecture already taught it, so a
+planned recap ("no iterations so far") was wrong for those students.
+
 ## Step 3: Raise it once, with numbers
 
 If Step 1 or Step 2 finds a problem, ask once, before building, in one
@@ -154,7 +170,11 @@ message:
 3. **Compute every option's numbers with the same check as the problem**,
    and run every other check the built example must pass (its figure's
    layout included). An option you haven't checked is a guess, and the user
-   may pick it.
+   may pick it. This includes optional extras ("we could also add a slide
+   showing that…"): compute their claims before offering them, or mark
+   them untested. *Example:* an optional slide was offered as showing that
+   a method removes a units problem; once accepted, a run showed it still
+   depended on the units and, at a fixed step, never settled.
 
 Then build what the user picks, and re-run the script from Step 1 or 2 on
 the built example.
@@ -166,7 +186,12 @@ Re-read this list and check the work against it:
 - [ ] The quantity the example depends on was computed on its own data, by a
       script, including every row of Step 1's table that applies (success
       rates, tail visibility, iterates at shown digits, breakdown-point
-      sweep ends, single-seed schematics, Monte Carlo SEs).
+      sweep ends, single-seed schematics, Monte Carlo SEs, actual damage
+      beside a diagnostic, the chosen projection of a cloud, the matched
+      counter-case of a conditional claim).
+- [ ] Earlier material the learners have seen (own lessons, the user's
+      own files, sibling and prerequisite courses) was read, and the
+      folders searched were recorded.
 - [ ] A drawn example's candidates passed the figure's own layout check
       before any was offered; each built figure was read beside its caption.
 - [ ] Two or more demos: their headline numbers were compared with their
@@ -177,8 +202,9 @@ Re-read this list and check the work against it:
       every position. Combined-group method: the groups share unknowns.
 - [ ] A raised problem carried its numbers. The correct option came first.
       When a user's parameter caused the problem, at least one option changed
-      that parameter. Every option's numbers came from the same check. The
-      literal version's validity condition was stated.
+      that parameter. Every option's numbers came from the same check,
+      optional extras included. The literal version's validity condition
+      was stated.
 - [ ] Nothing was raised about taste, layout or notation, or raised again
       after the user decided.
 - [ ] The built example still makes its claim: the script, re-run on the

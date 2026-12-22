@@ -77,6 +77,17 @@ that out by rendering costs a render-look-trim round per slide.
    writes: pipe the script to the interpreter's stdin, with non-ASCII text
    written as `\u` escapes so the shell's pipe encoding cannot corrupt it.
    That works in a read-only or plan mode too.
+   **Gate:** a message that quotes replacement slide text and asks for a
+   yes is not sent until the dry run's output for that exact text is in
+   the same turn's tool results. A turn that reads as a question (a
+   conceptual Q&A ending in "shall I change the row to …?") is where this
+   gets skipped, because no deck work seems to be under way.
+5. **Plans are layout claims too.** When a plan adds rows to an existing
+   slide, compute that slide's slack (footer line minus current content
+   bottom) at plan time and write it next to the planned addition, even
+   before the wording exists. If the addition cannot fit, the plan names
+   the host slide it moves to, so the build does not change an approved
+   plan.
 
 If you shrink the figure instead (the fallback), re-run the figure's own
 size check on it: a shrunken figure's labels shrink too.
@@ -87,7 +98,9 @@ lines, leaving 0.8–1.1 in for figures that needed 1.2–2.2 in. It took
 three render-and-trim rounds to fix: orphan words, a split expression, a
 line starting with a dash. The measured budget at 20 pt on an 8.6 in row
 was 60 characters, so about 52 to draft to. Every line that fit on the
-first try was under it. In a later session, wording was dry-run through the
+first try was under it. A plan that listed "add a line and a pointer" to a
+figure slide with 0.16 in of slack (the additions needed about 1.2 in, as the session reported)
+failed at build time and had to move the rows to another slide. In a later session, wording was dry-run through the
 deck's own wrap function before it was offered, and it needed no
 render-and-trim round at all. In another, wording offered in a Q&A answer's
 closing question skipped the dry run because no deck work had started; the
@@ -119,6 +132,47 @@ wraps itself. Width checks also can't see vertical collisions.
    spacer row, or rephrasing. If the renderer builds in its own gap between
    rows, measure that gap first and set the floor from it: a fixed 0.05 in
    floor flagged every row of a renderer with a built-in 0.04 in gap.
+4. **Markers beside math.** A list marker that shares a glyph with the
+   notation (an en dash, a hyphen, a plus) becomes part of the formula
+   when the gap is small: "– g'd < 0" reads as "−g'd < 0". Measure the
+   clear space between the marker and the first glyph (marker-to-text
+   offset minus the marker's advance) and compare it with the space the
+   renderer puts around a real minus sign. Flag every dash marker in
+   front of a row that starts with math unless the gap is clearly wider.
+   Fix by widening the gap or using a marker that is not an operator.
+5. **Alt text of pictures that carry text.** python-pptx's `add_picture`
+   writes the file name into the picture's `descr`, so a "missing alt
+   text" count passes on a deck whose every equation image reads
+   "eq_01.png". When slide text or equations are placed as pictures, set
+   `descr` from the source rows in the same step that places them, and
+   count file-name-shaped alt text as missing:
+
+   ```python
+   import re
+   from pptx import Presentation
+   from pptx.enum.shapes import MSO_SHAPE_TYPE
+   FILE_NAME = re.compile(r"^\s*$|\.(png|jpe?g|gif|bmp|svg|emf|wmf|tiff?)\s*$", re.I)
+   pres = Presentation(pptx_path)
+   pics = [(n, sh) for n, s in enumerate(pres.slides, 1) for sh in s.shapes
+           if sh.shape_type == MSO_SHAPE_TYPE.PICTURE]
+   missing = [(n, sh._element._nvXxPr.cNvPr.get("descr", "")) for n, sh in pics
+              if FILE_NAME.search(sh._element._nvXxPr.cNvPr.get("descr", ""))]
+   print(f"{len(missing)} of {len(pics)} pictures have no real alt text", missing[:3])
+   ```
+
+   On one generated deck a presence count found 0 of 65 missing; this
+   check found 65 of 65.
+
+**When a spacing change costs width, look for slack before rewording.**
+A wider marker gap or indent comes out of each row's width budget and
+reflows rows. Before collecting shorter wordings, test the offsetting
+change: give the rows back the width they lost (move the right margin by
+the same amount) if the new edge stays inside the template's own text
+box. Offer that first, with the rewording list as the alternative. Verify
+it by pixels: each new row image must equal the old one shifted by the
+known offset, with a wrong shift as the control. *Example (as reported):* a 0.08 in
+wider gap added a line to 20 rows and started a 21st with a dash; moving
+the right margin 0.08 in kept every line break.
 
 **Worked example.** After a section move, 6 of 9 re-rendered slides had no
 figure, yet 5 of them showed one- or two-word last lines, a split "M / = I"
@@ -171,6 +225,13 @@ in `Quit()` closes their whole session.
    # never ppt.Quit(): the instance may be the user's
    ```
 
+   Afterwards, assert only what the script controls: its own
+   presentations are closed, and every presentation open before is still
+   open. Print the `Saved` flags but do not assert them: the user may save
+   during the export (one did, as reported, during a 20-second run, and an assert on
+   the flags failed a run whose six PDFs were complete). If a flag
+   changed, compare that file's modification time with the run.
+
 3. **Word and Excel decide Quit by ownership.** Unlike PowerPoint, which
    exits once its last presentation closes, Word and Excel keep an
    automation instance alive, invisible, after its document closes. A
@@ -219,7 +280,12 @@ an open one should not stall the work.
    inspect a copy at a different path, and gate only the final write on the
    deck being closed. Back up the target first. Right before overwriting,
    check that its hash still matches the backup. If it doesn't, the user
-   saved edits: merge them, don't overwrite.
+   saved edits: merge them, don't overwrite. The baseline must be a copy
+   of the target itself, made in this session, never a rebuild: a .pptx
+   (and its PDF) is a zip whose entries carry the build time, so two
+   builds of identical slides never match byte for byte. When bytes
+   differ, compare the zip's parts one by one and run the slide diff
+   before calling it the user's edit.
 4. **For a deck the user authored, inventory it before planning.** Find the
    target by searching every candidate deck's slide titles for the title the
    user quoted. Read-only, record its equation technology (OLE progIds such
@@ -247,13 +313,40 @@ an open one should not stall the work.
    window, close only that presentation, never Quit). Never trust the
    decoded layout alone for signs, bars or exponents.
 
-6. **Scripted edits of generator files are read-only to verify and
+6. **Patching a deck that has drifted from its generator.** When the user
+   re-saved or hand-edited the deck, it cannot be rebuilt, and an "only
+   the target slides changed" diff against the backup proves the patch
+   touched the right slides, not that each patched slide now matches what
+   the generator would produce. Verify by the change, not the end state:
+   build the old and the new generator to scratch paths, then require
+   report(real vs old build) == report(patched vs new build), byte for
+   byte, from the same slide-diff script. Add a diff against the backup
+   restricted to the target slides, and a zip-part diff showing that only
+   the edited slide and image parts changed. When a patched image changes
+   height, first assert the real slide's picture geometry equals the old
+   build's, then take every picture's geometry on that slide from the new
+   build. *Example (as the session reported):* a re-saved deck differed from a fresh build on 55 of
+   67 slides (save normalisation plus hand-deleted placeholders); the two
+   reports came out identical, so every pre-existing difference survived.
+
+7. **Scripted edits of generator files are read-only to verify and
    bounded to delete.**
    - **Line endings are per file.** Before the first scripted edit, count
      `b"\r\n"` and bare `b"\n"` in each file's bytes (Python), and again
      after. Read and write with `newline=""`. Never infer endings from a
-     grep under Git Bash (`grep -c $'\r$'` reported every line of an LF file
-     as CRLF) or from another folder's files. A file can mix endings
+     plain grep under Git Bash, which strips the CR before matching, or
+     from another folder's files. If you do count with grep there, pass
+     `-U` and keep the pattern in a variable (`$'\r$'` inside `$(( $( ) ))`
+     fails to parse):
+
+     ```bash
+     CRLF_RE=$'\r$'
+     LFONLY=$(( $(wc -l < "$f") - $(grep -Uc "$CRLF_RE" "$f") ))
+     ```
+
+     Confirm it on a planted mixed copy first; without `-U` a 381-line
+     CRLF file read as 381 LF-only lines. Python byte counts stay the
+     default. A file can mix endings
      (files edited by several tools often do; one notes file held 673
      CRLF and 21 bare-LF lines). When the counts show both, match the old
      text without its trailing newline, take the ending from the target
@@ -312,9 +405,26 @@ since the last export.
 4. **Splice in place.** Open the old PDF and replace only the changed pages
    (with PyMuPDF: `delete_page`, then `insert_pdf(..., start_at=i)`), then
    save. Building a new document from pages of both PDFs altered 6
-   untouched pages' rendering.
+   untouched pages' rendering. The splice breaks navigation silently: a
+   replaced page's bookmark then points to page −1 and keeps its old
+   title, and a pixel check on every page still passes. Take the
+   bookmarks from the fresh export and assert them:
+
+   ```python
+   import pymupdf
+   old, new = pymupdf.open(old_pdf), pymupdf.open(new_pdf)   # new = fresh full export
+   for i in changed:                                          # 0-based page indices
+       old.delete_page(i)
+       old.insert_pdf(new, from_page=i, to_page=i, start_at=i)
+   old.set_toc(new.get_toc())
+   assert old.get_toc() == new.get_toc(), "bookmarks differ from the fresh export"
+   old.save(out_pdf)
+   ```
+
+   Over many splices, stale bookmarks had piled up unseen until a
+   bookmark comparison found them.
 5. **Verify every output page against its source page**, untouched ones
-   included. On a mismatch, print its bounding box, pixel count and maximum
+   included, and the bookmark list against the fresh export's. On a mismatch, print its bounding box, pixel count and maximum
    channel delta. Accept an edge-row difference with delta ≤ 2 only after
    looking at it (two inserted divider pages differed by 1/255 in their
    bottom pixel row); anything else stops the splice.
@@ -333,16 +443,23 @@ the old PDF changed only that page.
 - [ ] Each text-plus-figure slide was drafted to a measured character
       and line budget; drafted wording was dry-run through the deck's own
       renderer if it has one, before it was offered anywhere (question,
-      audit report, chat answer).
+      audit report, chat answer); every quoted replacement had its dry-run
+      output in the same turn. Plan rows added to an existing slide carry
+      that slide's measured slack.
 - [ ] The wrap check (orphans, dash edges, relation breaks), the native
-      placeholder budget and the vertical-clearance check ran in code on
-      every slide.
+      placeholder budget, the vertical-clearance check, the marker gap
+      beside math rows and the alt-text check (file names count as missing)
+      ran in code on every slide. A spacing change that cost width was
+      offset before any row was reworded.
 - [ ] Open presentations and their `Saved` state were listed before the
       rebuild; the target was not open (or the user agreed).
 - [ ] A fresh build of the unchanged generator was diffed against the real
       file, and every difference was classified before regenerating. Every
       output channel of the generator was set, the scratch file was
       confirmed written, and a shift-by-one control showed the diff can fail.
+      The overwrite guard compared the target with its own copy, not a
+      rebuild. A patch to a drifted deck kept report(real vs old build) ==
+      report(patched vs new build).
 - [ ] Scripted edits counted line endings by bytes before and after;
       verification code imported nothing that mutates; every deletion was
       asserted against the predicted list.
@@ -350,11 +467,13 @@ the old PDF changed only that page.
       confirmed against a slide export, not taken from a decoded draft; all
       three equation kinds (OLE, pictures, OMML) were counted per slide.
 - [ ] The export script calls `Close()` on its own presentation and never
-      `Quit()`; Word or Excel was quit only if provably started by you.
+      `Quit()`; Word or Excel was quit only if provably started by you. Its
+      final guard asserts only its own effects.
 - [ ] The PDF diff was shown to detect a known change; the re-exported
       PDF differs only on the changed slides, or those pages were spliced
-      into the old PDF in place and every page was verified against its
-      source.
+      into the old PDF in place, every page was verified against its
+      source, and the bookmarks were copied from the fresh export and
+      asserted equal.
 
 ## Underlying principles
 

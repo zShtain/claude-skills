@@ -13,8 +13,23 @@ its own check before you offer it.
 
 1. **Inventory each candidate letter** as its own token (Unicode, LaTeX,
    ASCII; skip letters inside words and LaTeX command names). Search this
-   lecture, the other lectures' sources, and the planned notation
-   (syllabus, outline, later weeks' plans).
+   lecture, every earlier lecture's slide sources *and* glossaries, and
+   the planned notation (syllabus, outline, later weeks' plans), before
+   the question is asked, not at build time. *Example:* a question round
+   offered W for a whitening matrix, checked only against the current
+   lecture; the user chose it, and the build-time inventory then found W
+   already defined as the weight matrix in an earlier glossary and reused
+   in a later lecture. A second round settled on D[y]^(−1/2), which needs
+   no new letter. Beside any new letter, offer such an alternative built
+   from symbols already defined.
+   **Search the other direction too: the quantity.** A free letter is not
+   yet a good one. Search the earlier glossaries' meaning column for the
+   concept's words ("objective", "cost", "loss"), not only the symbol
+   column, and if the course already names the quantity, offer that
+   symbol first. *Example:* a letter for the objective function was
+   checked and found free, but two earlier lectures already had a symbol
+   for the objective; after the deck was built, 20 slides, three figures,
+   the code and the syllabus had to change.
 2. **Report** free letters, near-free ones (one dummy index to move), and
    any course convention the rename would break. Then let the user choose.
 3. **After renaming, remove the patches.** Search for disclaimers and
@@ -98,7 +113,28 @@ of unknowns).
    sits somewhere unexpected, such as a code comment.
 3. **Prove the markup is the only change.** Compare the material with all
    markup stripped, before and after. Where only string quoting changed,
-   compare the evaluated content.
+   compare the evaluated content. The strip must know which occurrences
+   are markup: protect tokens where the characters are literal (code
+   spans, such as Python's `**kwargs`), and map known equivalent spellings
+   on both sides (a prose `ê` that became `$\mathbf{\hat{e}}$`, a Unicode
+   subscript that became `_0`) rather than loosening the comparison. For
+   Markdown bold:
+
+   ```python
+   import re
+   CODE = re.compile(r"`[^`\n]*`")
+   def strip_markup(text, markup="**"):
+       """Remove markup outside inline code spans; code spans stay verbatim."""
+       out, last = [], 0
+       for m in CODE.finditer(text):
+           out.append(text[last:m.start()].replace(markup, "")); out.append(m.group()); last = m.end()
+       out.append(text[last:].replace(markup, ""))
+       return "".join(out)
+   ```
+
+   On a glossary with 202 bold markers, a plain `replace("**", "")` changed
+   two lines that were untouched code spans (`weight(name, **override)`);
+   this version changes none of them.
 4. **Scan for leftovers in every written form**, subscripted and
    superscripted ones included. A regex with word boundaries misses Q_ê and
    c_i, because "_" is a word character. Run a separate scan for them.

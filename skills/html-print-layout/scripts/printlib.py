@@ -66,7 +66,9 @@ def render(html_path, pdf_path, browser=None, timeout=180):
 
     A fresh profile directory lets the print run while the user's own browser
     is open; deleting the target first means a run that writes nothing cannot
-    leave an old PDF looking like a new one.
+    leave an old PDF looking like a new one. A launcher can return before the
+    print is done (Edge's hands the job to another process), so wait for the
+    PDF itself: it must exist and keep the same size across two polls.
     """
     html_path = pathlib.Path(html_path).resolve()
     pdf_path = pathlib.Path(pdf_path).resolve()
@@ -76,8 +78,16 @@ def render(html_path, pdf_path, browser=None, timeout=180):
     cmd = [browser or find_browser(), "--headless=new", "--disable-gpu", "--no-first-run",
            f"--user-data-dir={profile}", "--no-pdf-header-footer",
            f"--print-to-pdf={pdf_path}", html_path.as_uri()]
+    deadline = time.monotonic() + timeout
     try:
         subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        last = -1
+        while time.monotonic() < deadline:
+            size = pdf_path.stat().st_size if pdf_path.exists() else -1
+            if size > 0 and size == last:
+                break
+            last = size
+            time.sleep(0.5)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
     if not pdf_path.exists() or pdf_path.stat().st_size == 0:
